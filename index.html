@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Change Management - Zambia | [Your Company Name]</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* --- CSS Global Styling --- */
+:root {
+--color-primary: #004e92; /* Dark Blue/Navy for Trust */
+--color-secondary: #ff6b6b; /* Coral/Red for Action */
+--color-light: #f4f7f6; /* Light Background */
+--color-dark: #333333; /* Text */
+--font-main: 'Roboto', sans-serif;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: var(--font-main);
+color: var(--color-dark);
+line-height: 1.6;
+background-color: #ffffff;
+scroll-behavior: smooth;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* --- Buttons & CTAs --- */
+.btn {
+display: inline-block;
+padding: 12px 25px;
+margin-top: 10px;
+border-radius: 5px;
+text-decoration: none;
+font-weight: 700;
+transition: background-color 0.3s ease;
+text-transform: uppercase;
+}
+
+.btn-primary {
+background-color: var(--color-secondary);
+color: white;
+border: 2px solid var(--color-secondary);
+}
+
+.btn-primary:hover {
+background-color: #e05e5e;
+}
+
+.btn-secondary {
+background-color: transparent;
+color: var(--color-primary);
+border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+background-color: var(--color-primary);
+color: white;
+}
+
+/* --- Header & Navigation --- */
+header {
+background-color: white;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+position: sticky;
+top: 0;
+z-index: 1000;
+}
+
+header .container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 20px;
+}
+
+.logo {
+font-size: 1.8rem;
+font-weight: 700;
+color: var(--color-primary);
+text-decoration: none;
+}
+
+nav a {
+color: var(--color-dark);
+text-decoration: none;
+margin-left: 25px;
+font-weight: 500;
+transition: color 0.3s;
+}
+
+nav a:hover {
+color: var(--color-primary);
+}
+
+/* Hide Mobile Menu Toggle for Desktop */
+.menu-toggle { display: none; }
+
+
+/* --- Section Styling --- */
+section {
+padding: 80px 0;
+}
+
+.hero {
+background-color: var(--color-light);
+text-align: center;
+padding: 100px 20px;
+}
+
+.hero h1 {
+font-size: 3rem;
+color: var(--color-primary);
+margin-bottom: 15px;
+}
+
+.hero p {
+font-size: 1.25rem;
+max-width: 700px;
+margin: 0 auto 30px;
+}
+
+h2 {
+font-size: 2.5rem;
+text-align: center;
+margin-bottom: 40px;
+color: var(--color-primary);
+}
+
+/* Services Grid */
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+margin-top: 40px;
+}
+
+.service-card {
+background-color: white;
+padding: 30px;
+border-left: 5px solid var(--color-secondary);
+box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+transition: transform 0.3s;
+}
+
+.service-card:hover {
+transform: translateY(-5px);
+}
+
+.service-card h3 {
+color: var(--color-primary);
+margin-bottom: 15px;
+}
+
+/* --- Footer --- */
+footer {
+background-color: var(--color-dark);
+color: var(--color-light);
+padding: 40px 0;
+font-size: 0.9rem;
+}
+
+footer .container {
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+
+.footer-col {
+flex-basis: 25%;
+min-width: 200px;
+margin-bottom: 20px;
+}
+
+.footer-col h4 {
+color: white;
+margin-bottom: 15px;
+font-size: 1.1rem;
+}
+
+.footer-col p, .footer-col a {
+color: var(--color-light);
+text-decoration: none;
+display: block;
+margin-bottom: 8px;
+}
+
+/* --- Mobile Optimization (Mobile-First approach with Media Query) --- */
+@media (max-width: 768px) {
+
+/* Responsive Navigation */
+nav {
+display: none; /* Hide nav by default on mobile */
+width: 100%;
+text-align: center;
+background-color: var(--color-primary);
+position: absolute;
+top: 60px;
+left: 0;
+padding: 20px 0;
+}
+
+nav a {
+display: block;
+margin: 15px 0;
+color: white;
+}
+
+.menu-toggle {
+display: block;
+font-size: 1.8rem;
+cursor: pointer;
+color: var(--color-dark);
+}
+
+.nav-open nav {
+display: block; /* Show nav when class is added by JS */
+}
+
+/* Section Adjustments */
+.hero h1 {
+font-size: 2.2rem;
+}
+
+h2 {
+font-size: 1.8rem;
+}
+
+section {
+padding: 50px 0;
+}
+
+
+/* --- Case Study & Blog Card Styling --- */
+.card-grid {
+display: grid;
+/* Sets up a responsive grid: min 300px wide cards, 2 columns max */
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+margin-top: 40px;
+padding-bottom: 20px;
+}
+
+.content-card {
+background-color: white;
+padding: 25px;
+border-radius: 6px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.content-card h4 {
+color: var(--color-primary);
+margin-bottom: 10px;
+}
+
+.content-card p {
+font-size: 0.95rem;
+color: #555;
+margin-bottom: 15px;
+}
+
+.card-tag {
+display: inline-block;
+background-color: var(--color-light);
+color: var(--color-primary);
+font-size: 0.8rem;
+padding: 5px 10px;
+border-radius: 3px;
+margin-right: 10px;
+font-weight: 500;
+}
+
+
+
+
+/* Footer Adjustments */
+footer .container {
+flex-direction: column;
+align-items: flex-start;
+}
+
+.footer-col {
+margin-bottom: 30px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<a href="#home" class="logo">ITM Consult(ZM)</a>
+<div class="menu-toggle" onclick="document.querySelector('header').classList.toggle('nav-open')">&#9776;</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Services</a>
+<a href="#casestudies">Case Studies</a>
+<a href="#blog">Blog</a>
+<a href="#contact" class="btn btn-primary">Contact Us</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="home" class="hero">
+<div class="container">
+<h1>Digital Transformation is 10% Tech, 90% People.</h1>
+<p>We guide Zambian businesses through the human side of IT implementation, ensuring your new software delivers real ROI.</p>
+<a href="#services" class="btn btn-primary">Start Your Transformation</a>
+<a href="#about" class="btn btn-secondary">Read Our Approach</a>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2>We Are the Bridge Between Technology and People.</h2>
+<p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">[Insert summarized "Our Story" content here, emphasizing the local context and the "people problem" in IT. This section builds trust and credibility.]</p>
+<div style="text-align: center;">
+<a href="#contact" class="btn btn-secondary">Meet Our Team</a>
+</div>
+</div>
+</section>
+
+<section id="services" style="background-color: var(--color-light);">
+<div class="container">
+<h2>Our Three Pillars of Change Success</h2>
+<div class="services-grid">
+<div class="service-card">
+<h3>Digital Adoption Strategy</h3>
+<p>We build a customized, phase-by-phase change framework using global methodologies adapted for the Zambian business context.</p>
+</div>
+<div class="service-card">
+<h3>Stakeholder Engagement & Comms</h3>
+<p>We manage internal perception, coach sponsors, and craft clear, consistent messaging across all levels of your organization.</p>
+</div>
+<div class="service-card">
+<h3>Capability Building & Training</h3>
+<p>Tailored, role-based training programs that ensure every employee moves from knowing to proficiency in the new system.</p>
+</div>
+</div>
+<div style="text-align: center; margin-top: 50px;">
+<a href="#contact" class="btn btn-primary">Partner With Us Today</a>
+</div>
+</div>
+</section>
+
+
+
+<section id="casestudies">
+  <div class="container">
+    <h2>Proven Results in the Zambian Market</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">We measure success by adoption rates and ROI. Here are some of our recent change successes in the region.</p>
+
+      <div class="card-grid">
+        <div class="content-card">
+          <span class="card-tag">Banking & Finance</span>
+          <h4>Accelerating Core Banking System Adoption</h4>
+          <p>Frontline staff resisted a new $2M core banking platform. Our targeted change program secured **92% user adoption** within 6 weeks, reducing transaction errors by 28%.</p>
+          <a href="#" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">Read Full Story →</a>
+        </div>
+
+        <div class="content-card">
+          <span class="card-tag">Mining & Industry</span>
+          <h4>Digital Safety Protocol Rollout</h4>
+          <p>Managing the adoption of new digital safety and inventory protocols across the Copperbelt. **Outcome:** 75% faster regulatory compliance reporting in the first quarter.</p>
+          <a href="#" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">Read Full Story →</a>
+        </div>
+
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="#" class="btn btn-primary">View All Case Studies</a>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="blog" style="background-color: var(--color-light);">
+<div class="container">
+<h2>Insights & Resources</h2>
+<p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Stay current with strategies on digital adoption, organizational culture, and IT trends in Zambia and the SADC region.</p>
+
+<div class="card-grid">
+<div class="content-card">
+<span class="card-tag">Communication</span>
+<h4>Leveraging WhatsApp for Internal Comms in Zambia</h4>
+<p>How mobile platforms can be formally integrated into change communication strategies for frontline teams.</p>
+<a href="#" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">Read Article →</a>
+</div>
+
+<div class="content-card">
+<span class="card-tag">Strategy</span>
+<h4>The True Cost of Poor IT Adoption (Hint: It’s Not the Software)</h4>
+<p>Analyzing how cultural resistance impacts project ROI and budget forecasts in large African institutions.</p>
+<a href="#" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">Read Article →</a>
+</div>
+</div>
+<div style="text-align: center; margin-top: 30px;">
+<a href="#" class="btn btn-primary">Visit Our Blog</a>
+</div>
+</div>
+</section>
+
+
+<section id="contact">
+<div class="container">
+<h2>Let's Discuss Your Transformation.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center;">
+<div style="flex: 1 1 400px; max-width: 500px;">
+<form style="background-color: var(--color-light); padding: 30px; border-radius: 8px;">
+<h3 style="margin-bottom: 20px;">Send Us a Message</h3>
+<input type="text" placeholder="Your Name" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc;"><br>
+<input type="email" placeholder="Work Email" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc;"><br>
+<textarea placeholder="How can we help you?" rows="4" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc;"></textarea><br>
+<button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+</form>
+</div>
+<div style="flex: 1 1 300px;">
+<h3 style="color: var(--color-primary); margin-bottom: 15px;">Alternative Methods</h3>
+<p><strong>Call/WhatsApp:</strong> +260 [Your Number]</p>
+<p><strong>Email:</strong> hello@[Your Domain].com</p>
+<p style="margin-top: 20px;"><strong>Lusaka Office:</strong></p>
+<p>[Building Name], [Street Address]<br>Lusaka, Zambia</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-col">
+<h4>About Us</h4>
+<p>Ensuring successful IT adoption by focusing on human strategy in Zambia's digital economy.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="#services">Our Services</a>
+<a href="#casestudies">Success Stories</a>
+<a href="#blog">Insights</a>
+<a href="#">Privacy Policy</a>
+</div>
+<div class="footer-col">
+<h4>Contact</h4>
+<p>Email: hello@[Your Domain].com</p>
+<p>Call/WhatsApp: +260 [Your Number]</p>
+</div>
+<div class="footer-col">
+<h4>Location</h4>
+<p>Lusaka, Zambia</p>
+<p>&copy; 2025 [Your Company Name]</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Simple JavaScript for mobile menu toggle
+document.querySelector('.menu-toggle').addEventListener('click', function() {
+document.querySelector('header').classList.toggle('nav-open');
+});
+
+// Close menu when a link is clicked (mobile view)
+document.querySelectorAll('nav a').forEach(item => {
+item.addEventListener('click', () => {
+if (window.innerWidth <= 768) {
+document.querySelector('header').classList.remove('nav-open');
+}
+});
+});
+</script>
+
+</body>
+</html>
+
+
+
